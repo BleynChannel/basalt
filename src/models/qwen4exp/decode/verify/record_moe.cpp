@@ -50,7 +50,7 @@ bool Verifier::WindowRecorder::post(int64_t l) {
     auto grouped = [&](const unsigned long long* gp, const int32_t* gs, const int32_t* gn, int64_t gy, float* dst_buf) {
         // the layer's GGUF formats (i-quant gate/up, Q2_0 / IQ4_NL down)
         const auto& f = lay.fmt[(size_t) l];
-        const NativeExpertLayout L = native_expert_layout(f.gu_type, f.d_type, f.n_embd, f.n_ff, 0.0f, f.up_type);
+        const NativeExpertLayout L = native_expert_layout(f);   // carries the Hadamard fold when the layer has one
         native_expert_grouped(L, gp, gs, gn, p_dst, p_tok, cap, cap,
                               v_.nat_xq_, v_.hit_scratch_, dst_buf, cs, gy);
     };
